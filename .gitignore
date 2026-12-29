@@ -1,0 +1,6 @@
+outputs/
+*.sqlite
+kkenshu_data/
+public/kkenshu_config.php
+__pycache__/
+.env

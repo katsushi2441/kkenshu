@@ -1,0 +1,24 @@
+<?php
+/** Kurage 社内研修 の設定。このファイルを kkenshu_config.php という名前で、kkenshu.php と同じ場所に置く。 */
+define('KS_ORG_NAME', '株式会社サンプル');              // 画面に出す会社の名前
+define('KS_SETUP_PASS', '');                            // 最初の1人を登録するときだけ使う合言葉。長いものを決めて書く。登録が済んだら消してよい
+
+// ---- AI（OpenAI 互換の API） ----
+// 資料の文は、問題を作るときに、ここに書いたつなぎ先へ送られる。社外に出せない資料なら、社内で動かす AI（Ollama など）を書く
+define('KS_API_BASE', '');                              // 例 'http://192.0.2.10:11434/v1'（社内の Ollama）・'https://api.openai.com/v1'
+define('KS_API_KEY', '');                               // 社内の Ollama なら、空でない文字を何か入れる（例 'local'）
+define('KS_MODEL', '');                                 // 例 'gemma4:12b-it-qat'
+// 返事の形の指定。'schema'＝形まで指定する（Ollama はこれ）・true＝JSON とだけ指定する・false＝指定しない
+define('KS_JSON_MODE', true);
+// AI ごとの追加の指定。社内の Ollama で gemma4 など考える型のモデルを使うとき
+// define('KS_EXTRA_PARAMS', array('reasoning_effort' => 'none'));
+
+// ---- 回数の上限（AI の料金が膨らまないように。1問作るのを1回と数える） ----
+define('KS_DAY_MAX', 500);                              // 1日
+define('KS_PERSON_HOUR', 100);                          // 1人の1時間
+define('KS_CONTEXT_CHARS', 6000);                       // 1回で AI に渡す資料の文字数。長い資料は、その行の前後だけを渡す。AI の文脈長（トークン）より小さくする
+
+// 画面の色（初めは #2f55b8）
+// define('KS_BRAND_COLOR', '#2f55b8');
+// データの置き場（初めは kkenshu.php と同じ場所の kkenshu_data/。公開フォルダの外に置けるなら、そのほうが安全）
+// define('KS_DATA_DIR', __DIR__ . '/kkenshu_data');
