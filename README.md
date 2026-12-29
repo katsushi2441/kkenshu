@@ -11,6 +11,7 @@
 
 - MIT License / 株式会社エクスブリッジ
 - デモ: https://proto.exbridge.jp/kkenshu/ （架空の飲食店の見本。訪問した人ごとに別のデータで、2日で消えます）
+- 導入版（Kurage App Store）: https://kappstore.exbridge.jp/app.php?id=6d09568cfbd86058#ref=github-kkenshu
 - 置き方: [docs/01_setup.md](docs/01_setup.md) ／ 問題の作り方と実測: [docs/02_ai_check.md](docs/02_ai_check.md)
 
 ## 使い方の順番
