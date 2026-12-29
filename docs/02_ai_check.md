@@ -9,7 +9,7 @@
 
 ## 実測（2026-12-29・gemma4:12b-it-qat・社内の Ollama）
 
-見本の手順書3本（`tests/sample_docs/` の eisei_1・denwa_1・joho_1）の全部の行、41行から1問ずつ。出たままを、Claude が1問ずつ元の行と読み比べた。
+見本の手順書3本（`tests/sample_docs/`。GitHub では `demo/demo_seed/docs/` の eisei_1・denwa_1・joho_1）の全部の行、41行から1問ずつ。出たままを、Claude が1問ずつ元の行と読み比べた。
 
 | 判定 | 数 |
 |---|---|
