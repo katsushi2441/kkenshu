@@ -12,7 +12,7 @@
 - MIT License / 株式会社エクスブリッジ
 - デモ: https://proto.exbridge.jp/kkenshu/ （架空の飲食店の見本。訪問した人ごとに別のデータで、2日で消えます）
 - 導入版（Kurage App Store）: https://kappstore.exbridge.jp/app.php?id=6d09568cfbd86058#ref=github-kkenshu
-- 置き方: [docs/01_setup.md](docs/01_setup.md) ／ 問題の作り方と実測: [docs/02_ai_check.md](docs/02_ai_check.md)
+- 置き方: [docs/01_setup.md](docs/01_setup.md) ／ 問題の作り方と実測: [docs/02_ai_check.md](docs/02_ai_check.md) ／ Claude Code などの AI から使う（MCP）: [docs/03_mcp.md](docs/03_mcp.md)
 
 ## 使い方の順番
 
@@ -49,6 +49,7 @@
 | `public/kkenshu.php` | 入口 |
 | `public/kkenshu_core.php` | 行の分け方・差分・問題作り・進み具合 |
 | `public/kkenshu_pages.php` | 画面 |
+| `public/kkenshu_mcp.php` | AI の入口（MCP）。読む・変わる行を調べる・問題の下書きまで。承認と配信の命令は無い |
 | `public/kkenshu_lib.php` | 共通の部品・ログイン・表 |
 | `public/kkenshu_config.php.example` | 設定の見本 |
 | `public/lib/pdfjs` | PDF から文字を取り出す部品（PDF.js・Apache License 2.0） |
@@ -57,6 +58,8 @@
 
 ```
 php tests/logic_cli.php                                  # 決まり
+php tests/logic_mcp.php                                  # AI の入口（MCP）の決まり
+python3 tests/mcp_http.py                                # AI の入口に HTTP でつなぐ（--claude で本物の Claude Code も）
 tests/serve_local.sh 18453                               # 別の窓で開いたままにする
 python3 tests/e2e.py --plain http://127.0.0.1:18453      # 画面（playwright が要る）
 ```

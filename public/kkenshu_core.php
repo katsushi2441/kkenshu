@@ -248,7 +248,9 @@ function ks_make(int $course, int $line, int $from = 0): array
 }
 /** 使わないことにする。だれも答えていない下書きは消す。 */
 function ks_retire(array $q): void { if (ks_count('SELECT COUNT(*) FROM answers WHERE question_id = ?', array((int)$q['id'])) === 0 && $q['ok_at'] === '') ks_exec('DELETE FROM questions WHERE id = ?', array((int)$q['id'])); else ks_update('questions', (int)$q['id'], array('state' => 'old', 'rev' => (int)$q['rev'] + 1)); }
-/** 承認して社員に出す。元の行が変わっていたら出さない。戻り値はエラーの言葉。 */
+/** 止めている問題の代わりに出ていた、まだ承認していない案を消す（前の問題のほうを使うと決めたとき）。 */
+function ks_drop_subs(int $id): void { ks_exec("DELETE FROM questions WHERE prev = ? AND ok_at = '' AND state IN ('draft', 'hold')", array($id)); }
+/** 承認して社員に出す。止めている前の問題があれば、使わないことにする。元の行が変わっていたら出さない。戻り値はエラーの言葉。 */
 function ks_approve(int $id, int $rev, string $by): string
 {
     return ks_tx(function () use ($id, $rev, $by) {
@@ -256,7 +258,7 @@ function ks_approve(int $id, int $rev, string $by): string
         if ((int)$q['rev'] !== $rev) return '見ているあいだに、問題が書き換えられました。もう一度見てから承認してください。';
         $l = ks_get('lines', (int)$q['line_id']); if (!$l || (int)$l['gone'] || $l['body'] !== $q['src']) return '元の行が変わっています。作り直すか、直してください。';
         $e = ks_q_error(array('q' => $q['q'], 'correct' => $q['correct'], 'wrong' => ks_json($q['wrong']))); if ($e !== '') return $e;
-        ks_update('questions', $id, array('state' => 'open', 'ok_by' => $by, 'ok_at' => ks_now(), 'rev' => $rev + 1)); return '';
+        ks_update('questions', $id, array('state' => 'open', 'ok_by' => $by, 'ok_at' => ks_now(), 'rev' => $rev + 1)); $p = ks_get('questions', (int)$q['prev']); if ($p && $p['state'] === 'hold' && $p['line_id'] === $q['line_id']) ks_retire($p); return '';
     });
 }
 /** 止めている問題を、そのまま使う（意味は変わっていないと人が確かめたとき）。正解した記録は生きたまま。 */
@@ -264,7 +266,7 @@ function ks_keep(int $id, int $rev, string $by): string
 {
     return ks_tx(function () use ($id, $rev, $by) {
         $q = ks_get('questions', $id); if (!$q || $q['state'] !== 'hold' || (int)$q['rev'] !== $rev) return '画面が古くなっています。開き直してください。';
-        $l = ks_get('lines', (int)$q['line_id']); ks_update('questions', $id, array('state' => $q['ok_at'] !== '' ? 'open' : 'draft', 'src' => $l['body'], 'rev' => $rev + 1) + ($q['ok_at'] !== '' ? array('ok_by' => $by, 'ok_at' => ks_now()) : array())); return '';
+        $l = ks_get('lines', (int)$q['line_id']); ks_update('questions', $id, array('state' => $q['ok_at'] !== '' ? 'open' : 'draft', 'src' => $l['body'], 'rev' => $rev + 1) + ($q['ok_at'] !== '' ? array('ok_by' => $by, 'ok_at' => ks_now()) : array())); ks_drop_subs($id); return '';
     });
 }
 

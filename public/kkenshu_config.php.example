@@ -18,6 +18,10 @@ define('KS_DAY_MAX', 500);                              // 1日
 define('KS_PERSON_HOUR', 100);                          // 1人の1時間
 define('KS_CONTEXT_CHARS', 6000);                       // 1回で AI に渡す資料の文字数。長い資料は、その行の前後だけを渡す。AI の文脈長（トークン）より小さくする
 
+// ---- Claude Code などの AI をつなぐ入口（MCP）。使わないなら空のまま ----
+// 24字以上の合言葉を書くと開く。作り方: php -r "echo bin2hex(random_bytes(24));"
+define('KS_MCP_TOKEN', '');
+
 // 画面の色（初めは #2f55b8）
 // define('KS_BRAND_COLOR', '#2f55b8');
 // データの置き場（初めは kkenshu.php と同じ場所の kkenshu_data/。公開フォルダの外に置けるなら、そのほうが安全）

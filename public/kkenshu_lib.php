@@ -184,7 +184,7 @@ function ks_make_tables(PDO $db): void
     if ($new && KS_DEMO) ks_demo_seed();
     $db->exec('PRAGMA user_version=' . KS_SCHEMA);
 }
-function ks_log(string $act): void { ks_insert('logs', array('who' => (string)(ks_me()['name'] ?? '設定'), 'act' => mb_substr($act, 0, 300))); }
+function ks_log(string $act): void { ks_insert('logs', array('who' => (string)($GLOBALS['ks_agent'] ?? ks_me()['name'] ?? '設定'), 'act' => mb_substr($act, 0, 300))); }
 
 /* ================= ログイン（1人ずつ） ================= */
 function ks_roles(): array { return array('admin' => '管理', 'staff' => '教材の担当', 'learner' => '受講者'); }

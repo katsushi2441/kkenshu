@@ -3,3 +3,8 @@
 <FilesMatch "(_config\.php|\.sqlite.*|\.log)$">
 Require all denied
 </FilesMatch>
+# AI の入口（MCP）の合言葉を PHP に渡す
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>

@@ -9,7 +9,9 @@
  *   ?p=courses 研修の一覧      ?p=course  ?p=course_edit  ?p=revise 資料の登録・改訂  ?p=pick 出題する行  ?p=qs 問題の確認  ?p=q_edit
  *   ?p=progress 進み具合       ?p=csv     ?p=users  ?p=user_edit  ?p=users_bulk まとめて登録  ?p=depts 部署  ?p=settings
  *
- * 置くもの: kkenshu.php / kkenshu_lib.php / kkenshu_core.php / kkenshu_pages.php / kkenshu-mascot.png / lib/ / kkenshu_config.php
+ *   ?p=mcp     AI の入口（MCP。合言葉つき。承認する・配信する・消す命令は無い）
+ *
+ * 置くもの: kkenshu.php / kkenshu_lib.php / kkenshu_core.php / kkenshu_pages.php / kkenshu_mcp.php / kkenshu-mascot.png / lib/ / kkenshu_config.php
  * データ : kkenshu_data/（SQLite。初回に .htaccess で外から読めないようにする）
  * 必要  : PHP 8.1 以上・PDO SQLite・mbstring・curl（PDF と Word は、ブラウザの中で文字を取り出す）
  *
@@ -31,6 +33,7 @@ ks_def('KS_AI_TIMEOUT', 90);
 ks_def('KS_CONTEXT_CHARS', 6000);               // 1回で AI に渡す資料の文字数の上限
 ks_def('KS_DAY_MAX', 500);                      // 1日の AI の回数（1問作るのを1回と数える）
 ks_def('KS_PERSON_HOUR', 100);                  // 1人の1時間の AI の回数
+ks_def('KS_MCP_TOKEN', '');                     // AI の入口（MCP）の合言葉。24字以上。空なら閉じている
 ks_def('KS_DATA_DIR', KS_HOME . '/kkenshu_data');
 ks_def('KS_DEMO', false);
 ks_def('KS_BRAND_COLOR', '#2f55b8');
@@ -48,6 +51,7 @@ if (PHP_SAPI !== 'cli' || getenv('KS_WEB_TEST')) ks_main();
 function ks_main(): void
 {
     header('Referrer-Policy: same-origin');
+    if (ks_get_s('p') === 'mcp') { require __DIR__ . '/kkenshu_mcp.php'; ks_mcp_main(); return; }
     ks_session_start(); $p = ks_get_s('p'); $id = ks_get_i('id');
     if (KS_DEMO && isset(ks_roles()[ks_get_s('as')])) $_SESSION['ks_demo_role'] = ks_get_s('as');   // デモの入口から、役割を選んで開く
     if (KS_DEMO && $p === 'role') { if (ks_post() && ks_csrf_ok() && isset(ks_roles()[ks_post_s('role')])) $_SESSION['ks_demo_role'] = ks_post_s('role'); ks_go(ks_u(($_SESSION['ks_demo_role'] ?? 'admin') === 'learner' ? '' : 'courses')); return; }
